@@ -1,0 +1,94 @@
+openapi: 3.0.3
+info:
+  title: Utility Billing System API
+  version: 1.0.0
+  description: API documentation for the Utility Billing System (Consumers, Operators, and Admins)
+servers:
+  - url: http://localhost:5000/api
+    description: Local development server
+tags:
+  - name: Auth
+    description: Registration and login endpoints
+  - name: Consumers
+    description: Consumer user functionality
+  - name: Operators
+    description: Utility staff endpoints
+  - name: Admins
+    description: Admin management endpoints
+paths:
+  /auth/register:
+    post:
+      tags:
+        - Auth
+      summary: Register a new consumer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterUser'
+      responses:
+        '201':
+          description: User registered successfully
+        '400':
+          description: Invalid input
+  /auth/login:
+    post:
+      tags:
+        - Auth
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginUser'
+      responses:
+        '200':
+          description: Login successful, returns JWT
+        '401':
+          description: Invalid credentials
+components:
+  schemas:
+    RegisterUser:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Jane Doe
+        email:
+          type: string
+          format: email
+          example: jane@example.com
+        phone:
+          type: string
+          example: "+254712345678"
+        password:
+          type: string
+          format: password
+          example: Password@123
+      required:
+        - name
+        - email
+        - phone
+        - password
+
+    LoginUser:
+      type: object
+      properties:
+        email:
+          type: string
+          example: jane@example.com
+        password:
+          type: string
+          example: Password@123
+      required:
+        - email
+        - password
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []
